@@ -1,0 +1,8 @@
+From: someone@example.org
+To: user@example.org
+Date: not a real date
+MIME-Version: 1.0
+Content-Type: text/plain; charset="x-unknown-charset"
+
+This message has no subject, an invalid date header, and an unknown charset.
+It must still parse without raising.

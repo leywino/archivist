@@ -1,0 +1,74 @@
+{
+  "include_senders": [],
+  "include_domains": [],
+  "exclude_senders": [],
+  "exclude_domains": [],
+  "excluded_categories": [
+    "google_security",
+    "security_routine",
+    "otp",
+    "github_actions",
+    "github_dependabot",
+    "github_vanity",
+    "github_security_alert",
+    "marketing",
+    "newsletter",
+    "receipt",
+    "order_confirmation",
+    "shipping_update",
+    "bank_transaction",
+    "bank_statement",
+    "subscription_receipt",
+    "application_acknowledgement",
+    "account_activation",
+    "product_announcement",
+    "social_notification",
+    "routine_notification"
+  ],
+  "consequential_exceptions": [
+    "payment_failure",
+    "domain_expiration",
+    "ssl_expiration",
+    "service_termination",
+    "university_deadline",
+    "visa_deadline",
+    "government_notice",
+    "legal_notice",
+    "insurance_claim",
+    "document_signing",
+    "security_incident"
+  ],
+  "github_allow": [
+    "issue",
+    "pull_request",
+    "review",
+    "review_request",
+    "comment",
+    "mention",
+    "discussion",
+    "invitation"
+  ],
+  "github_deny": [
+    "actions",
+    "dependabot",
+    "vanity",
+    "security_alert"
+  ],
+  "rules": [
+    {
+      "action": "include",
+      "match": {"sender": "boss@example.org"},
+      "reason": "user_inclusion_rule"
+    },
+    {
+      "action": "exclude",
+      "match": {"domain": "promotions.example.com"},
+      "reason": "user_exclusion_rule"
+    },
+    {
+      "action": "include",
+      "match": {"subject_contains": "security review"},
+      "reason": "user_inclusion_rule"
+    }
+  ]
+}

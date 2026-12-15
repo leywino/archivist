@@ -1,0 +1,13 @@
+[Unit]
+Description=Run The Archivist every 15 minutes
+Documentation=file:/opt/the-archivist/README.md
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=15min
+RandomizedDelaySec=60
+Persistent=true
+Unit=archivist.service
+
+[Install]
+WantedBy=timers.target

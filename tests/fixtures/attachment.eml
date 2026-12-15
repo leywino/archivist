@@ -1,0 +1,21 @@
+From: "Reports" <reports@example.org>
+To: user@example.org
+Subject: Monthly statement attached
+Date: Tue, 15 Dec 2026 09:30:00 +0000
+Message-ID: <attachment-1@example.org>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mix"
+
+--mix
+Content-Type: text/plain; charset="utf-8"
+
+Your monthly statement is attached. This is informational.
+--mix
+Content-Type: application/pdf; name="statement.pdf"
+Content-Disposition: attachment; filename="statement.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKJcOkw7zDtsOfCjIgMCBvYmo8PC9MZW5ndGggMyAwIFI+PnN0cmVhbQpCVAov
+RjEgMTIgVGYKKEhlbGxvKQpFVAplbmRzdHJlYW0KZW5kb2JqCjMgMCBvYmoKMTQKZW5kb2Jq
+CnRyYWlsZXI8PC9Sb290IDEgMCBSPj4KJSVFT0YK
+--mix--

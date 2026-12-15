@@ -1,0 +1,11 @@
+From: Google <no-reply@accounts.google.com>
+To: user@example.org
+Subject: Security alert
+Date: Tue, 15 Dec 2026 08:46:25 +0000
+Message-ID: <security-1@accounts.google.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+We noticed a new sign-in to your Google Account from an unrecognized device.
+If this was not you, secure your account immediately by resetting your
+password. Review your recent account activity.

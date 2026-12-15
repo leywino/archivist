@@ -1,0 +1,27 @@
+From: "Bursar Office" <bursar@example.edu>
+To: student@example.org
+Subject: Tuition invoice INV-2026-88 due 20 December 2026
+Date: Mon, 14 Dec 2026 10:00:00 +0000
+Message-ID: <invoice-88@example.edu>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset="utf-8"
+
+Dear Student,
+
+Your tuition invoice INV-2026-88 for 1,250.00 USD is due on 20 December 2026.
+Please pay before the due date or contact the bursar office if you believe
+this is an error.
+
+Application ID: APP-778812
+
+Regards,
+Bursar Office
+--b1
+Content-Type: text/html; charset="utf-8"
+
+<html><body><p>Dear Student,</p><p>Your tuition invoice <b>INV-2026-88</b>
+for <b>1,250.00 USD</b> is due on <b>20 December 2026</b>.</p></body></html>
+--b1--
