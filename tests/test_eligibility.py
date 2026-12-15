@@ -148,6 +148,30 @@ def test_reply_in_existing_conversation_is_eligible() -> None:
             "routine_google_security_notification",
         ),
         (
+            "Security alert",
+            "no-reply@accounts.google.com",
+            "You allowed personal-mode-app access to some of your Google Account. "
+            "If you didn't allow this, review your account activity.",
+            {},
+            "routine_google_security_notification",
+        ),
+        (
+            "(Gmail Forwarding Confirmation - Receive Mail from someone@example.org - someone@example.org)",
+            "forwarding-noreply@google.com",
+            "We have received a request to forward mail from someone@example.org. "
+            "To confirm this request, click the link below.",
+            {},
+            "routine_google_security_notification",
+        ),
+        (
+            "(Gmail Forwarding confirmation - Receive mail from another@example.org)",
+            "forwarding-noreply@google.com",
+            "We have received a request to forward mail from another@example.org. "
+            "To confirm this request, click the link below.",
+            {},
+            "routine_google_security_notification",
+        ),
+        (
             "Your verification code",
             "no-reply@example.com",
             "Your verification code is 482913. Enter this code to continue.",
@@ -233,6 +257,19 @@ def test_routine_automated_noise_is_archive_only(subject, sender, body, headers,
     decision = evaluate(message)
     assert decision.decision == ARCHIVE_ONLY
     assert decision.reason == reason
+
+
+def test_google_suspicious_activity_remains_eligible() -> None:
+    message = parsed_email(
+        subject="Security alert: suspicious sign-in",
+        sender="no-reply@accounts.google.com",
+        sender_name="Google",
+        body="We detected suspicious sign-in activity on your Google Account. "
+        "Someone accessed your account and your password was changed.",
+    )
+    decision = evaluate(message)
+    assert decision.decision == ATTENTION_ELIGIBLE
+    assert decision.reason == "consequential_security_incident"
 
 
 def test_dependabot_sender_is_archive_only() -> None:
@@ -680,6 +717,48 @@ def test_attention_eligible_reaches_llm_and_creates_attention(config) -> None:
     assert result.eligibility_reason == "human_correspondence"
     assert llm.calls == 1
     assert pb.get_email("msg-1")["eligibility_decision"] == ATTENTION_ELIGIBLE
+
+
+def test_routine_google_confirmations_create_no_attention(config) -> None:
+    from archivist.pipeline import ArchivistService
+
+    messages = [
+        parsed_email(
+            "msg-security-alert",
+            subject="Security alert",
+            sender="no-reply@accounts.google.com",
+            sender_name="Google",
+            body="You allowed personal-mode-app access to some of your Google Account. "
+            "If you didn't allow this, review your account activity.",
+        ),
+        parsed_email(
+            "msg-forwarding-1",
+            subject="(Gmail Forwarding Confirmation - Receive Mail from user1@example.com)",
+            sender="forwarding-noreply@google.com",
+            sender_name="Gmail Team",
+            body="We have received a request to forward mail from user1@example.com. "
+            "To confirm this request, click the link below.",
+        ),
+        parsed_email(
+            "msg-forwarding-2",
+            subject="(Gmail Forwarding confirmation - Receive mail from user2@example.com)",
+            sender="forwarding-noreply@google.com",
+            sender_name="Gmail Team",
+            body="We have received a request to forward mail from user2@example.com. "
+            "To confirm this request, click the link below.",
+        ),
+    ]
+    pb = FakePocketBase()
+    llm = FakeLLM()
+    service = ArchivistService(config, gmail=FakeGmail(messages), pocketbase=pb, llm=llm)
+    for message in messages:
+        result = service.process_message(message.gmail_message_id)
+        assert result.status == "persisted"
+        assert result.eligibility_decision == ARCHIVE_ONLY
+        assert result.eligibility_reason == "routine_google_security_notification"
+        assert result.attention == 0
+    assert llm.calls == 0
+    assert pb.collections["archivist_attention_items"] == []
 
 
 def test_repeated_ingestion_of_archive_only_is_idempotent(config) -> None:

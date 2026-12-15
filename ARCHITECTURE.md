@@ -103,7 +103,8 @@ returns one of three decisions with a stable reason code and evidence signals:
   SSL expiration, service suspension, university/government/visa deadlines,
   insurance claims, signing requests, credible security incidents).
 - **`archive_only`** - routine automated noise: marketing, newsletters, OTPs,
-  routine Google/security alerts, GitHub Actions, Dependabot, repository vanity
+  routine Google/security alerts (including sign-in, app-access, and forwarding
+  confirmations), GitHub Actions, Dependabot, repository vanity
   events, receipts, order/shipping updates, bank transactions/statements,
   subscription receipts, application acknowledgements, account activations,
   social notifications, product announcements. The email record and local

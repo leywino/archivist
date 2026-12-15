@@ -329,7 +329,8 @@ def _review(reason: str, category: str, signals: dict[str, Any]) -> EligibilityD
 # ── signals and patterns ─────────────────────────────────────────────────────
 
 _STRONG_AUTOMATED_LOCAL = re.compile(
-    r"^(no[-_.]?reply|do[-_.]?not[-_.]?reply|donotreply|noreply|notifications?|notification|"
+    r"^(no[-_.]?reply|do[-_.]?not[-_.]?reply|donotreply|noreply|[a-z0-9]+[-_.]noreply|"
+    r"notifications?|notification|"
     r"alerts?|mailer-daemon|postmaster|newsletter|news|marketing|promos?|promotions?|"
     r"billing|receipts?|orders?|shipping|updates?|auto|automated|system|bounces?|"
     r"mailer|daemon|security[-_.]?noreply)([+._-].*)?$",
@@ -375,7 +376,6 @@ _SECURITY_INCIDENT = re.compile(
     r"\b(unauthori[sz]ed (access|login|sign[- ]?in|change|transaction|charge|activity)|"
     r"account (has been |was )?compromised|compromised account|suspicious (activity|login|sign[- ]?in)|"
     r"someone (has )?accessed|password (was |has been )?changed|recovery (email|phone) (was |has been )?changed|"
-    r"email forwarding (confirmation|request)|forwarding confirmation|granted access|new app access|"
     r"app password|two[- ]factor (was )?(disabled|changed)|account (was )?hacked|"
     r"data breach|breach (notification|alert))\b",
     re.I,
@@ -383,7 +383,10 @@ _SECURITY_INCIDENT = re.compile(
 _ROUTINE_SECURITY = re.compile(
     r"\b(sign[- ]?in|log[- ]?in|security alert|security (summary|notification)|familiar device|"
     r"new device|review your (recent )?(account )?activity|password (reset|changed) (confirmation|successfully)|"
-    r"recovery options|verify it'?s you|activity on your account)\b",
+    r"recovery options|verify it'?s you|activity on your account|"
+    r"forwarding (confirmation|request)|gmail forwarding|"
+    r"allowed .{0,80} access to (some of )?your google account|personal-mode-app|"
+    r"new app access|granted access)\b",
     re.I,
 )
 
